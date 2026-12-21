@@ -1,9 +1,9 @@
 terraform {
-  required_version = ">= 1.3"
+  required_version = ">= 1.17.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.0"
+      version = "~> 6.0"
     }
   }
 }
@@ -14,7 +14,7 @@ provider "aws" {
 
 module "tags" {
   source  = "sourcefuse/arc-tags/aws"
-  version = "1.2.6"
+  version = "1.2.9"
 
   environment = terraform.workspace
   project     = "terraform-aws-arc-sns"
@@ -26,7 +26,7 @@ module "tags" {
 # Create S3 bucket
 module "s3" {
   source  = "sourcefuse/arc-s3/aws"
-  version = "0.0.4"
+  version = "0.0.9"
 
   name = var.bucket_name
   acl  = var.acl
